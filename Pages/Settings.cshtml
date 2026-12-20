@@ -1,0 +1,37 @@
+@page
+@model Game.Pages.SettingsModel
+
+<h1>Circle Clash</h1>
+<h2>Moves</h2>
+<p>Drag to reorder. Each move beats the moves above it.</p>
+
+<form method="post">
+    <ul id="moveList">
+        @for (int i = 0; i < Model.Moves.Count; i++)
+        {
+            <li draggable="true">
+                <input type="text" name="moves" value="@Model.Moves[i]" />
+                <button type="submit" asp-page-handler="Delete" name="deleteIndex" value="@i">X</button>
+            </li>
+        }
+    </ul>
+
+    @if (Model.Error != "")
+    {
+        <p id="settingsError" style="color: red">@Model.Error</p>
+    }
+    else
+    {
+        <p id="settingsError" style="color: red"></p>
+    }
+
+    <button type="submit" asp-page-handler="Add">Add 2 moves</button>
+    <button type="submit" asp-page-handler="Reset">Reset to default</button>
+    <button type="submit" asp-page-handler="Save">Save</button>
+    <a href="/">Cancel</a>
+</form>
+
+@section Scripts
+{
+    <script src="~/js/drag.js"></script>
+}

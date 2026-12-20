@@ -1,0 +1,47 @@
+@page
+@model Game.Pages.IndexModel
+
+<h1>Circle Clash</h1>
+<p><a href="/Settings">Settings</a></p>
+
+<p>Computer's move (HMAC-SHA256):</p>
+<p id="fingerprint">@Model.Fingerprint</p>
+
+@if (Model.ShowResult == false)
+{
+    <h2>Choose your move</h2>
+    <form method="post" asp-page-handler="Play">
+        @for (int i = 0; i < Model.Moves.Count; i++)
+        {
+            <button type="submit" name="choice" value="@i">@Model.Moves[i]</button>
+        }
+    </form>
+}
+else
+{
+    <div id="resultCard">
+        <p>You: <span id="youMove">@Model.PlayerMove</span></p>
+        <p>Computer: <span id="cpuMove">@Model.ComputerMove</span></p>
+        <h2 id="resultText">@Model.ResultText</h2>
+        <p>Key: <span id="keyText">@Model.Key</span></p>
+        <button type="button" id="verify">Verify HMAC</button>
+        <span id="verifyText"></span>
+        <br /><br />
+        <form method="post" asp-page-handler="Again">
+            <button type="submit">Play again</button>
+        </form>
+    </div>
+}
+
+@if (Model.Error != "")
+{
+    <p style="color: red">@Model.Error</p>
+}
+
+@section Scripts
+{
+    @if (Model.ShowResult)
+    {
+        <script src="~/js/verify.js"></script>
+    }
+}
