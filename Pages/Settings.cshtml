@@ -1,35 +1,37 @@
 @page
 @model Game.Pages.SettingsModel
 
-<h1>Circle Clash</h1>
-<h2>Moves</h2>
-<p>Drag to reorder. Each move beats the moves above it.</p>
+<h1 class="game-title">Circle Clash</h1>
+<h2 class="game-subtitle">Moves</h2>
+<p class="settings-help text-center">Drag to reorder. Each move beats the moves above it.</p>
 
-<form method="post">
-    <ul id="moveList">
-        @for (int i = 0; i < Model.Moves.Count; i++)
+<div class="game-box">
+    <form method="post">
+        <ul id="moveList">
+            @for (int i = 0; i < Model.Moves.Count; i++)
+            {
+                <li draggable="true">
+                    <input type="text" name="moves" value="@Model.Moves[i]" class="form-control d-inline" />
+                    <button type="submit" asp-page-handler="Delete" name="deleteIndex" value="@i" class="btn btn-danger btn-sm">X</button>
+                </li>
+            }
+        </ul>
+
+        @if (Model.Error != "")
         {
-            <li draggable="true">
-                <input type="text" name="moves" value="@Model.Moves[i]" />
-                <button type="submit" asp-page-handler="Delete" name="deleteIndex" value="@i">X</button>
-            </li>
+            <p id="settingsError" class="text-danger">@Model.Error</p>
         }
-    </ul>
+        else
+        {
+            <p id="settingsError" class="text-danger"></p>
+        }
 
-    @if (Model.Error != "")
-    {
-        <p id="settingsError" style="color: red">@Model.Error</p>
-    }
-    else
-    {
-        <p id="settingsError" style="color: red"></p>
-    }
-
-    <button type="submit" asp-page-handler="Add">Add 2 moves</button>
-    <button type="submit" asp-page-handler="Reset">Reset to default</button>
-    <button type="submit" asp-page-handler="Save">Save</button>
-    <a href="/">Cancel</a>
-</form>
+        <button type="submit" asp-page-handler="Add" class="btn btn-success">Add 2 moves</button>
+        <button type="submit" asp-page-handler="Reset" class="btn btn-secondary">Reset to default</button>
+        <button type="submit" asp-page-handler="Save" class="btn btn-warning">Save</button>
+        <a href="/" class="btn btn-outline-light">Cancel</a>
+    </form>
+</div>
 
 @section Scripts
 {
