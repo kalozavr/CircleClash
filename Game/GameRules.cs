@@ -81,13 +81,58 @@ namespace Game
             }
         }
 
+        // nice names for new moves, like the task examples
+        public static string[] niceNames =
+        [
+            "Osiris", "Fire", "Borg", "Water", "Earth", "Wind", "Thunder", "Ice",
+            "Shadow", "Light", "Storm", "Lava", "Forest", "Ocean", "Mountain",
+            "Phoenix", "Dragon", "Wolf", "Eagle", "Tiger", "Lion", "Bear",
+            "Hawk", "Shark", "Cobra", "Raven", "Falcon", "Panther",
+            "Apollo", "Athena", "Zeus", "Hera", "Hades", "Ares", "Hermes",
+            "Thor", "Odin", "Loki", "Freya", "Anubis", "Ra", "Isis",
+            "Nova", "Comet", "Meteor", "Galaxy", "Orbit", "Pulse",
+            "Blade", "Shield", "Arrow", "Hammer", "Spear", "Axe",
+            "Crystal", "Ruby", "Emerald", "Sapphire", "Diamond", "Pearl",
+            "Robot", "Cyborg", "Alien", "Laser", "Plasma", "Rocket",
+            "Knight", "Wizard", "Ninja", "Pirate", "Samurai", "Viking",
+            "Castle", "Tower", "Bridge", "Gate", "Crown", "Sword"
+        ];
+
         public static string MakeMoveName(List<string> moves)
         {
-            int n = moves.Count + 1;
+            List<string> freeNames = new List<string>();
 
+            foreach (string niceName in niceNames)
+            {
+                bool used = false;
+
+                foreach (string move in moves)
+                {
+                    if (move.Trim().ToLower() == niceName.ToLower())
+                    {
+                        used = true;
+                    }
+                }
+
+                if (used == false)
+                {
+                    freeNames.Add(niceName);
+                }
+            }
+
+            Random random = new Random();
+
+            if (freeNames.Count > 0)
+            {
+                int index = random.Next(0, freeNames.Count);
+                return freeNames[index];
+            }
+
+            // if all nice names are already used, add a number
+            int n = 2;
             while (true)
             {
-                string name = "Move " + n;
+                string name = "Fire " + n;
                 bool found = false;
 
                 foreach (string move in moves)
@@ -103,7 +148,7 @@ namespace Game
                     return name;
                 }
 
-                n = n + 1;
+                n++;
             }
         }
 
